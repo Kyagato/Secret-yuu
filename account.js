@@ -36,7 +36,7 @@ function renderAccount() {
   byId('memberEmail').textContent = user?.email || '';
   passwordInput.autocomplete = registering ? 'new-password' : 'current-password';
   passwordInput.minLength = registering ? 8 : 1;
-  byId('authSubmit').textContent = registering ? 'Daftar dengan email' : 'Masuk dengan email';
+  byId('authSubmitLabel').textContent = registering ? 'Daftar dengan email' : 'Masuk dengan email';
   byId('accountGuest').classList.toggle('is-registering', registering);
   byId('modeLogin').setAttribute('aria-pressed', String(!registering));
   byId('modeRegister').setAttribute('aria-pressed', String(registering));
@@ -164,7 +164,7 @@ function openRecovery(mode) {
   byId('recoveryEmail').disabled = resetting;
   byId('recoveryPasswordFields').hidden = !resetting;
   byId('recoveryPassword').disabled = byId('recoveryConfirm').disabled = !resetting;
-  byId('recoverySubmit').textContent = resetting ? 'Simpan kata sandi baru' : 'Kirim tautan pemulihan';
+  byId('recoverySubmitLabel').textContent = resetting ? 'Simpan kata sandi baru' : 'Kirim tautan pemulihan';
   byId('recoveryEmail').value = email.value;
   password.value = '';
   notice.textContent = resetting ? 'Gunakan minimal 8 karakter.' : '';
